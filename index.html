@@ -1,0 +1,197 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2685.1">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1"># Save the final logic (simulation always runs, then apocalypse after sequence if year &gt; 2025)</p>
+<p class="p1">final_logic_html = """&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="en"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;title&gt;Time Travel&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&amp;family=Space+Mono&amp;family=VT323&amp;display=swap" rel="stylesheet"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>body {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: #000;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: #fff;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-family: 'Orbitron', monospace;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>flex-direction: column;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>justify-content: center;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>min-height: 100vh;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin: 0;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>text-align: center;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 24px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>h1 {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 3rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: #00FFFF;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>text-shadow: 0 0 20px #00FFFF;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.panel {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: rgba(255,255,255,0.05);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid rgba(0,255,255,0.3);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 16px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>width: min(500px, 100%);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>box-shadow: 0 0 20px rgba(0,255,255,0.2), inset 0 0 30px rgba(57,255,20,0.15);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>input {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 1.2rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: #000;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border: 2px solid #39FF14;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: #fff;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>text-align: center;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>box-shadow: 0 0 10px #39FF14;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>button {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-top: 15px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 12px 24px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 1.2rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: #00FFFF;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border: none;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>cursor: pointer;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-weight: bold;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: #000;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>text-transform: uppercase;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>box-shadow: 0 0 16px #00FFFF, 0 0 30px #39FF14;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>transition: transform 0.2s ease;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>button:hover { transform: scale(1.05); }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>#output {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-top: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 1.2rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-family: 'VT323', monospace;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>white-space: pre-line;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>min-height: 2em;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.error {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: #FF073A;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-weight: bold;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 1.8rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>animation: blink 1s infinite;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>text-shadow: 0 0 10px #FF073A, 0 0 20px #FF073A;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>@keyframes blink { 50% { opacity: 0.4; } }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.typewriter {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>overflow: hidden;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-right: .12em solid #39FF14;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>white-space: nowrap;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: inline-block;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>width: 0;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>animation: typing 1.2s steps(24, end) forwards, blink-caret .8s step-end infinite;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>@keyframes typing { from { width: 0 } to { width: 100% } }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>@keyframes blink-caret { 50% { border-color: transparent; } }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>footer{</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-top: 30px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-family: 'Space Mono', monospace;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.9rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>opacity: 0.8;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;h1&gt;Time Travel&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="panel"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;input id="yearInput" type="number" placeholder="Enter year (2025+)" min="2025"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;button onclick="startTravel()"&gt;Travel&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="output"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- Audio for apocalypse case --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;audio id="errorAudio" src="duniyaa.mp3" preload="auto"&gt;&lt;/audio&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;footer&gt;Made by Priyanshu with ❤️&lt;/footer&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const steps = [</p>
+<p class="p1"><span class="Apple-converted-space">      </span>"Loading...",</p>
+<p class="p1"><span class="Apple-converted-space">      </span>"Building time machine...",</p>
+<p class="p1"><span class="Apple-converted-space">      </span>"Starting machine...",</p>
+<p class="p1"><span class="Apple-converted-space">      </span>"Calling aliens...",</p>
+<p class="p1"><span class="Apple-converted-space">      </span>"Calling Narendra Modi...",</p>
+<p class="p1"><span class="Apple-converted-space">      </span>"Travelling to destination year..."</p>
+<p class="p1"><span class="Apple-converted-space">    </span>];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function startTravel() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const year = parseInt(document.getElementById("yearInput").value, 10);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const output = document.getElementById("output");</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const audio = document.getElementById("errorAudio");</p>
+<p class="p1"><span class="Apple-converted-space">      </span>output.innerHTML = "";</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>// Validation</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (!year || year &lt; 2025) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>output.innerHTML = "&lt;div class='error'&gt;❌ Only years from 2025 onwards are allowed.&lt;/div&gt;";</p>
+<p class="p1"><span class="Apple-converted-space">        </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>// Always run the simulation first</p>
+<p class="p1"><span class="Apple-converted-space">      </span>let i = 0;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>function showStep() {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (i &lt; steps.length) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const line = document.createElement("div");</p>
+<p class="p1"><span class="Apple-converted-space">          </span>line.classList.add("typewriter");</p>
+<p class="p1"><span class="Apple-converted-space">          </span>line.textContent = steps[i];</p>
+<p class="p1"><span class="Apple-converted-space">          </span>output.appendChild(line);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>output.appendChild(document.createElement("br"));</p>
+<p class="p1"><span class="Apple-converted-space">          </span>i++;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>setTimeout(showStep, 1200);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (year === 2025) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>output.appendChild(document.createTextNode("\\n✅ Successfully reached year " + year + "!"));</p>
+<p class="p1"><span class="Apple-converted-space">          </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>try {</p>
+<p class="p1"><span class="Apple-converted-space">              </span>audio.pause();</p>
+<p class="p1"><span class="Apple-converted-space">              </span>audio.currentTime = 0;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>audio.play().catch(() =&gt; {});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} catch (e) {}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>output.appendChild(document.createElement("br"));</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const msg = document.createElement("div");</p>
+<p class="p1"><span class="Apple-converted-space">            </span>msg.className = "error";</p>
+<p class="p1"><span class="Apple-converted-space">            </span>msg.textContent = "⚠️ Abe 2026 me to duniya khatam hai!";</p>
+<p class="p1"><span class="Apple-converted-space">            </span>output.appendChild(msg);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>showStep();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+<p class="p1">"""</p>
+<p class="p2"><br></p>
+<p class="p1"># Save final HTML file</p>
+<p class="p1">final_html_path = "/mnt/data/index_final_logic.html"</p>
+<p class="p1">with open(final_html_path, "w", encoding="utf-8") as f:</p>
+<p class="p1"><span class="Apple-converted-space">    </span>f.write(final_logic_html)</p>
+<p class="p2"><br></p>
+<p class="p1"># Package with audio file if available</p>
+<p class="p1">zip_final_logic = "/mnt/data/time-travel-final-logic.zip"</p>
+<p class="p1">with zipfile.ZipFile(zip_final_logic, 'w', zipfile.ZIP_DEFLATED) as zf:</p>
+<p class="p1"><span class="Apple-converted-space">    </span>zf.write(final_html_path, arcname="time-travel-website/index.html")</p>
+<p class="p1"><span class="Apple-converted-space">    </span>audio_path = '/mnt/data/duniyaa.mp3'</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if os.path.exists(audio_path):</p>
+<p class="p1"><span class="Apple-converted-space">        </span>zf.write(audio_path, arcname="time-travel-website/duniyaa.mp3")</p>
+<p class="p2"><br></p>
+<p class="p1">zip_final_logic</p>
+<p class="p2"><br></p>
+</body>
+</html>
